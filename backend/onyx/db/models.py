@@ -6185,11 +6185,9 @@ class TenantUsage(Base):
 
 
 class UserUsage(Base):
-    """
-    Daily LLM usage rollup for cost/token attribution and budget checks.
-
-    User and system usage share this ledger. Partial unique indexes provide the
-    different accumulation keys each actor kind requires.
+    """Daily user and system LLM usage rollup. ``user_usage`` is a legacy
+    physical name retained for deployment compatibility; partial indexes
+    provide each actor kind's accumulation key.
     """
 
     __tablename__ = "user_usage"
